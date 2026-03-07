@@ -1,10 +1,14 @@
+//Farhan Nishad Puthiyaveettil - 60306194
+
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.sql.*;
@@ -53,9 +57,31 @@ public class CommandListing{
                 System.out.println("Error fetching data: " + e.getMessage());
         }
         table.setItems(commandsList);
+
+        Button addCommandButton = new Button("Add New Command");
+        Button updateCommandButton = new Button("Update a Command");
+        Button refreshTable = new Button("Refresh Table");
+
+        addCommandButton.setOnAction(e-> {
+            try {
+                Stage newStage = new Stage();
+                CommandAddition cmdAdd = new CommandAddition(newStage);
+                cmdAdd.initializeComponents();
+            } catch (Exception exc) {
+                exc.printStackTrace();
+            }
+        });
+
+        refreshTable.setOnAction(e->{
+            initializeComponents();
+                }
+        );
+
+        HBox buttons = new HBox(10);
+        buttons.getChildren().addAll(addCommandButton, updateCommandButton,refreshTable);
         
         // 4. Layout
-        VBox vbox = new VBox(table);
+        VBox vbox = new VBox(table, buttons);
         Scene scene = new Scene(vbox, 750, 500);
 
         stage.setScene(scene);

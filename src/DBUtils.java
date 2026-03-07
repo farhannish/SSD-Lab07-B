@@ -2,8 +2,8 @@ import java.sql.*;
 
 public class DBUtils {
     private static String url = "jdbc:mysql://localhost:3306/lab07";
-    private static String appUsername = "root";
-    private static String appPassword = "";
+    private static String appUsername = "LabUser";
+    private static String appPassword = "password123";
 
     public static Connection establishConnection(){
         Connection con = null;
